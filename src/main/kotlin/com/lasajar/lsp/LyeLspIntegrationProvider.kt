@@ -23,11 +23,16 @@ class LyeLspIntegrationProvider : LspIntegrationProvider {
             return;
         }
 
+        val settings = LyeSettings.getInstance().state
+        settings.binaryPath?.let {
+            clientStarter.ensureClientStarted(LyeLspClientDescriptor(project, Path.of(it)))
+            return
+        }
         val binary = LyeBinary()
 
         binary.cachedOrNull()?.let {
             clientStarter.ensureClientStarted(LyeLspClientDescriptor(project, it))
-            if (binary.isUpdateCheckDue()) {
+            if (settings.checkForUpdates && binary.isUpdateCheckDue()) {
                 object : Task.Backgroundable(project, "Checking for lye updates", true) {
                     override fun run(indicator: ProgressIndicator) {
                         binary.checkForUpdate(indicator)
@@ -55,5 +60,5 @@ class LyeLspIntegrationProvider : LspIntegrationProvider {
 private class LyeLspClientDescriptor(project: Project, private val binary: Path) : ProjectWideLspClientDescriptor(project, "Lye") {
     override fun isSupportedFile(file: VirtualFile) = file.extension == "lua"
 
-    override fun createCommandLine() = GeneralCommandLine(binary.toString() ?: "lye", "--stdio")
+    override fun createCommandLine() = GeneralCommandLine(binary.toString(), "--stdio")
 }

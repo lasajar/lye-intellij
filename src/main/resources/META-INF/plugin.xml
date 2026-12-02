@@ -45,6 +45,9 @@
         <toolWindow id="lde" anchor="right" icon="com.lasajar.icons.LyeIcons.Lde" factoryClass="com.lasajar.lde.LdeToolWindowFactory" />
         <internalFileTemplate name="Lua File"/>
         <internalFileTemplate name="lde"/>
+        <newProjectWizard.generator implementation="com.lasajar.lde.LdeNewProjectWizard" />
+        <applicationConfigurable parentId="tools" instance="com.lasajar.lsp.LyeConfigurable"
+                                 id="com.lasajar.lsp.LyeConfigurable" displayName="Lye"/>
     </extensions>
 
     <actions>

@@ -58,8 +58,8 @@ jobs:
 
           chmod +x ./gradlew
           NOTES="$RUNNER_TEMP/release-notes.md"
-          ./gradlew getChangelog -q --console=plain --no-header --no-empty-sections --project-version="$VERSION" > "$NOTES" \
-            || ./gradlew getChangelog -q --console=plain --no-header --no-empty-sections --unreleased > "$NOTES"
+          ./gradlew -q getChangelog --console=plain --no-header --no-empty-sections --project-version="$VERSION" > "$NOTES" \
+            || ./gradlew -q getChangelog --console=plain --no-header --no-empty-sections --unreleased > "$NOTES"
 
           PRERELEASE=()
           if [[ "$VERSION" == *-* ]]; then

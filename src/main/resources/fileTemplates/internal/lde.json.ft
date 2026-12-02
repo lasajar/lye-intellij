@@ -1,6 +1,9 @@
 {
-  "name": "",
+  "name": "${NAME}",
   "version": "0.1.0",
+#if ($IS_APP == "true")
+  "bin": "src/main.lua",
+#end
   "dependencies": {
   },
   "$schema": "https://raw.githubusercontent.com/lde-org/lde/master/schemas/lde.schema.json"

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+### Added
+
+- Added a Lye settings menu in Tools to allow users to customize options pertaining to finding and installing lye
+- Added a new project wizard for LDE specifically, allowing you to make applications and libraries easily
+
 ## [0.1.0] - 2026-11-25
 
 ### Added

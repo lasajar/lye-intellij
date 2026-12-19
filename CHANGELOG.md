@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+
+- Added official Lye logo to plugin
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
